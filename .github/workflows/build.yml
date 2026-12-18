@@ -1,6 +1,4 @@
-
 name: Build FF Tournament APK
-
 on:
   workflow_dispatch:
   push:
