@@ -1,5 +1,6 @@
 
 [app]
+android.accept_sdk_license = True
 title = FF Tournament
 package.name = fftournament
 package.domain = org.yakub
