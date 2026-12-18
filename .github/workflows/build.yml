@@ -1,4 +1,6 @@
+
 name: Build FF Tournament APK
+
 on:
   workflow_dispatch:
   push:
@@ -38,6 +40,28 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install buildozer cython==0.29.36
+
+      - name: Install Android SDK
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" --licenses || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
+
+      - name: Find AIDL
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          AIDL="$SDK/build-tools/35.0.0/aidl"
+          if [ ! -f "$AIDL" ]; then
+            echo "AIDL missing from Android SDK"
+            exit 1
+          fi
+          chmod +x "$AIDL"
+          echo "AIDL=$AIDL" >> "$GITHUB_ENV"
+          echo "$SDK/build-tools/35.0.0" >> "$GITHUB_PATH"
 
       - name: Build APK
         run: buildozer -v android debug
