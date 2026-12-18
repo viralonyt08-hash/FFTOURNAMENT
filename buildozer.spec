@@ -11,3 +11,5 @@ orientation = portrait
 [buildozer]
 log_level = 2
 warn_on_root = 1
+android.api = 35
+android.minapi = 23
